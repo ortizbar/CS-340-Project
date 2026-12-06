@@ -96,7 +96,7 @@ SALE ITEMS AFTER DELETE
 
 
 # Originality and acknowledgments:
-All decisions regarding database design, SQL implementation, Python code integration, testing, and documenation were completed by the authors.
+All decisions regarding database design, SQL implementation, Python code integration, testing, and documentation were completed by the authors. AI was only used for proofreading the authors comments.
  # AI Usage:
        - SQL syntax debugging
        - Review schema consistency
