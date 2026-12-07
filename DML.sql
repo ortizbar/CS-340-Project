@@ -51,3 +51,18 @@ SELECT
     quantity,
     unit_price
 FROM sale_items;
+
+-- reset
+CALL sp_ResetBookstoreDB();
+
+-- create
+CALL create_sales_item(1, 1, 2, 20.00);
+SELECT * FROM sale_items;
+
+-- update
+CALL update_sale_item(12,3);
+SELECT * FROM sale_items;
+
+-- delete
+CALL delete_sale_item(12);
+SELECT * FROM sale_items;
