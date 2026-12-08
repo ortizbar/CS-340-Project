@@ -1,8 +1,6 @@
 -- CS 340 Team 27 Project
 -- Created by: Ruth Ortiz Barron and Rachelle Brown Rodriguez
 
-
-
 SET FOREIGN_KEY_CHECKS = 0;
 SET AUTOCOMMIT = 0;
 
@@ -92,7 +90,7 @@ VALUES
 (4, 'Susan', 'Anderson', 'S.Anderson@yeehaw.com'),
 (5, 'Kayla', 'Smith', 'K.Smith@yeehaw.com');
 
--- Empployees 
+-- Employees 
 INSERT INTO employees(employee_id, first_name, last_name)
 VALUES
 (1, 'Rachelle',	'Smith'),
@@ -130,7 +128,7 @@ VALUES
 (2, 2, '2026-10-02 14:30:00', 31.00),
 (3, 3, '2026-10-03 09:45:00', 17.00),
 (4, 1, '2026-10-04 16:10:00', 27.00),
-(5, 2, '2026-10-05 11:20:00', 35.00);
+(5, 2, '2026-10-05 11:20:00', 37.00);
 
 -- Sales Items
 INSERT INTO sale_items (sale_id, book_id, quantity, unit_price)
@@ -149,7 +147,7 @@ VALUES
 
 (5, 1, 1, 20.00),
 (5, 2, 1, 5.00),
-(5, 3, 1, 10.00);
+(5, 3, 1, 12.00);
 
 SET FOREIGN_KEY_CHECKS = 1;
 COMMIT;
