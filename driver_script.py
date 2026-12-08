@@ -36,16 +36,37 @@ new_id = db.get_sale_items()[-1][0]  # Get the last inserted sale_item_id
 print("\nSALE ITEMS AFTER INSERT")
 print(db.get_sale_items())
 
+print("\nSALES AFTER INSERT")
+print(db.get_sales())
+
 print("\nUPDATE SALE ITEMS")
 db.update_sale_item(new_id, 1, 1, 3, 20.00)
 
 print("\nSALE ITEMS AFTER UPDATE")
 print(db.get_sale_items())
 
+print("\nSALES AFTER UPDATE")
+print(db.get_sales())
+
 print("\nDELETE SALE ITEMS")
 db.delete_sale_item(new_id)
 
 print("\nSALE ITEMS AFTER DELETE")
 print(db.get_sale_items())
+
+print("\nSALES AFTER DELETE")
+print(db.get_sales())
+
+print("\nFINAL RESET DATABASE")
+
+db.reset_database()
+
+print("\nDATABASE RESET COMPLETE")
+
+print("\nSALE ITEMS AFTER RESET")
+print(db.get_sale_items())
+
+print("\nSALES AFTER RESET")
+print(db.get_sales())
 
 db.close()
