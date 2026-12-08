@@ -1,3 +1,6 @@
+-- Microsoft Copilot was used to review stored procedure logic,
+-- SQL syntax, and troubleshooting.
+
 DROP PROCEDURE IF EXISTS sp_ResetBookstoreDB;
 
 DELIMITER //
@@ -116,7 +119,7 @@ SET FOREIGN_KEY_CHECKS = 0;
     (2, 2, '2026-10-02 14:30:00', 31.00),
     (3, 3, '2026-10-03 09:45:00', 17.00),
     (4, 1, '2026-10-04 16:10:00', 27.00),
-    (5, 2, '2026-10-05 11:20:00', 35.00);
+    (5, 2, '2026-10-05 11:20:00', 37.00);
 
     INSERT INTO sale_items (sale_id, book_id, quantity, unit_price)
     VALUES
@@ -134,7 +137,7 @@ SET FOREIGN_KEY_CHECKS = 0;
 
     (5, 1, 1, 20.00),
     (5, 2, 1, 5.00),
-    (5, 3, 1, 10.00);
+    (5, 3, 1, 12.00);
 
     SET FOREIGN_KEY_CHECKS = 1;
 END//
@@ -142,6 +145,26 @@ END//
 DELIMITER ;
 
 DROP PROCEDURE IF EXISTS create_sale_item;
+
+DROP PROCEDURE IF EXISTS update_sale_total;
+
+DELIMITER //
+
+CREATE PROCEDURE update_sale_total(
+    IN p_sale_id INT
+)
+BEGIN
+    UPDATE sales
+    SET total_price =
+    (
+        SELECT SUM(quantity * unit_price)
+        FROM sale_items
+        WHERE sale_id = p_sale_id
+    )
+    WHERE sale_id = p_sale_id;
+END //
+
+DELIMITER ;
 
 DELIMITER //
 
@@ -164,6 +187,7 @@ INSERT INTO sale_items (
     p_quantity,
     p_unit_price
 );
+    CALL update_sale_total(p_sale_id);
 END //
 
 DELIMITER ;
@@ -187,20 +211,29 @@ BEGIN
         quantity = p_quantity,
         unit_price = p_unit_price
 WHERE sale_item_id = p_sale_item_id;
+    CALL update_sale_total(p_sale_id);
 END //
 
 DELIMITER ;
 
 DROP PROCEDURE IF EXISTS delete_sale_item;
 
--- delete_sale_item
 DELIMITER //
 CREATE PROCEDURE delete_sale_item(
     IN p_sale_item_id INT
 )
 BEGIN
+    DECLARE v_sale_id INT;
+
+    SELECT sale_id
+    INTO v_sale_id
+    FROM sale_items
+    WHERE sale_item_id = p_sale_item_id;
+
     DELETE FROM sale_items
     WHERE sale_item_id = p_sale_item_id;
+
+    CALL update_sale_total(v_sale_id);
 END //
 
 DELIMITER ;
